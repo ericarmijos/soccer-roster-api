@@ -1,0 +1,23 @@
+{
+  "name": "soccer-roster-api",
+  "version": "1.0.0",
+  "description": "A REST API for managing a soccer team roster, built with Node.js, Express, and SQLite.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [],
+  "author": "Eric Armijos",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

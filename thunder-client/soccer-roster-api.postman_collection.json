@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "Soccer Roster API",
+    "description": "Requests for testing the Soccer Roster API. Start the server with npm run dev first.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CRUD",
+      "item": [
+        {
+          "name": "Get all players",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players"
+          }
+        },
+        {
+          "name": "Get one player (id 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players/1"
+          }
+        },
+        {
+          "name": "Create a player",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/players",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Eric Armijos\",\n  \"position\": \"Forward\",\n  \"jersey_number\": 17,\n  \"nationality\": \"Ecuador\",\n  \"goals\": 3,\n  \"assists\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update a player (id 9)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/players/9",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Eric Armijos\",\n  \"position\": \"Midfielder\",\n  \"jersey_number\": 17,\n  \"nationality\": \"Ecuador\",\n  \"goals\": 5,\n  \"assists\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete a player (id 9)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:3000/api/players/9"
+          }
+        },
+        {
+          "name": "Confirm delete (expect 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players/9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Filter and sort",
+      "item": [
+        {
+          "name": "Filter by position",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players?position=Forward"
+          }
+        },
+        {
+          "name": "Sort by goals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players?sort=goals"
+          }
+        },
+        {
+          "name": "Filter + sort",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players?position=Midfielder&sort=assists"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Errors",
+      "item": [
+        {
+          "name": "Missing fields (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/players",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Invalid position (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/players",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Player\",\n  \"position\": \"Striker\",\n  \"jersey_number\": 9,\n  \"nationality\": \"USA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Jersey out of range (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/players",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Player\",\n  \"position\": \"Forward\",\n  \"jersey_number\": 150,\n  \"nationality\": \"USA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Invalid ID (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players/abc"
+          }
+        },
+        {
+          "name": "Player not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players/999"
+          }
+        },
+        {
+          "name": "Invalid sort (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/players?sort=name"
+          }
+        },
+        {
+          "name": "Unknown route (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/teams"
+          }
+        }
+      ]
+    }
+  ]
+}
